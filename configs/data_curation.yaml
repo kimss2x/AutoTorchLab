@@ -1,0 +1,41 @@
+
+data_sources:
+  - name: wikimedia/wikipedia
+    subset: 20231101.en
+    split: "train[:5000]" # Drastically reduced for disk constraints
+    ratio: 0.5
+    required: true
+  
+  - name: HuggingFaceFW/fineweb
+    subset: sample-10BT
+    split: "train[:5000]"
+    ratio: 0.5
+    required: true
+
+processing:
+  max_length: 4096
+  min_length: 100 # Increased to filter low-quality short text
+  deduplication: true
+  
+  # Regex patterns to remove. Order matters.
+  cleaning_regex:
+    - pattern: "==\\s*References\\s*==.*" # Remove References section and everything after
+      flags: "DOTALL" # Use special flag handling in code (DOTALL)
+    - pattern: "===[^=]+===" # Subheadings
+    - pattern: "==[^=]+==" # Headings
+    - pattern: "\\[\\[.*?\\]\\]" # Wiki links [[Target]] or [[Target|Text]] - crude removal
+    - pattern: "\\{\\{.*?\\}\\}" # Templates {{...}}
+    - pattern: "\\&lt;.*?\\&gt;" # HTML tags like <ref>
+    - pattern: "http\\S+" # URLs
+    - pattern: "\\s+" # Collapse whitespace
+      replacement: " "
+
+sampling:
+  strategy: uniform 
+  seed: 42
+
+output:
+  train_path: data/processed/train.jsonl
+  valid_path: data/processed/valid.jsonl
+  report_path: data/processed/report.json
+  validation_split: 0.05 # 5% valid is enough for large data

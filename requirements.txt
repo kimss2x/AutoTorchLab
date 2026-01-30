@@ -1,0 +1,10 @@
+
+requests
+beautifulsoup4
+pyyaml
+tqdm
+datasets
+pandas
+pyarrow
+tokenizers
+torch

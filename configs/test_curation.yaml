@@ -1,0 +1,23 @@
+
+data_sources:
+  - name: wikitext
+    subset: wikitext-2-raw-v1
+    split: train
+    ratio: 1.0
+    required: true
+
+processing:
+  max_length: 2048
+  min_length: 10
+  deduplication: false
+  quality_filter: true
+
+sampling:
+  strategy: uniform
+  seed: 42
+
+output:
+  train_path: data/processed/test_train.jsonl
+  valid_path: data/processed/test_valid.jsonl
+  report_path: data/processed/test_report.json
+  validation_split: 0.1
