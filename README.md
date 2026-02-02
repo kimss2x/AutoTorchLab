@@ -35,9 +35,20 @@ Run the crawler to fetch raw data (script location may vary, see `src/crawler` o
 ### 3. Training
 Execute the main training entry point:
 ```bash
-python main.py
+python main.py --mode train
 ```
-(Note: Ensure your data is fully processed before starting training.)
+*(Note: `python main.py` also runs training by default)*
+
+### 4. Testing & Prediction
+You can test the trained model in **interactive mode**:
+```bash
+python main.py --mode interactive
+```
+
+Or make a **single prediction** from the command line:
+```bash
+python main.py --mode predict --text "This is a sample text to classify"
+```
 
 ## Project Structure
 
